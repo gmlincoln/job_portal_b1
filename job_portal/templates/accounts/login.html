@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="min-h-[75vh] flex items-center justify-center">
+    <div class="bg-white shadow-lg rounded-xl w-full max-w-md p-8">
+
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-center text-indigo-600 mb-6">
+            Login to your account
+        </h2>
+
+        <!-- Form -->
+        <form method="POST" class="space-y-5">
+            {% csrf_token %}
+
+            <!-- Email / Username -->
+            <div>
+                <label class="block text-gray-600 mb-1">Username or Email</label>
+                <input type="text" name="user_input"
+                    class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400 outline-none"
+                    placeholder="Enter your username" required>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-gray-600 mb-1">Password</label>
+                <input type="password" name="password"
+                    class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400 outline-none"
+                    placeholder="Enter password" required>
+            </div>
+
+            <!-- Button -->
+            <button type="submit"
+                class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                Login
+            </button>
+        </form>
+
+        <!-- Register Link -->
+        <p class="text-center text-gray-500 mt-6">
+            Haven't any account?
+            <a href="{% url 'register' %}" class="text-indigo-600 font-semibold hover:underline">
+                Create one
+            </a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

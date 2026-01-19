@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Job Portal{% endblock %}</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <!-- ================= NAVBAR ================= -->
+    {% include 'includes/header.html' %}
+
+
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-6">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    {% include 'includes/footer.html' %}
+
+
+
+    {% if messages %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            {% for message in messages %}
+            Swal.fire({
+                icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+                text: "{{ message|escapejs }}",
+                confirmButtonColor: "#4f46e5",
+                timer: 2000,
+                showConfirmButton: false
+            });
+            {% endfor %}
+        });
+    </script>
+    {% endif %}
+
+</body>
+
+</html>
